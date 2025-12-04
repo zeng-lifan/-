@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>李书航的沙雕人生——曾爷爷养成计划</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --paper:#fefcf6;
+  --mint:#3dd6d0;
+  --orange:#ff8c42;
+  --gray:#888;
+  --text:#333;
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--paper);
+  color:var(--text);
+  line-height:1.8;
+}
+a{
+  color:var(--mint);
+}
+/* 顶部头图 */
+.hero{
+  position:relative;
+  height:60vh;
+  background:url(https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?auto=format&fit=crop&w=1350&q=80) center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:#fff;
+  text-shadow:0 0 6px rgba(0,0,0,.6);
+}
+.hero h1{
+  font-size:3rem;
+  margin-bottom:1rem;
+}
+/* 曾爷爷弹幕 */
+.grandpa{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  width:90px;
+  height:90px;
+  background:url(https://images.unsplash.com/photo-1582234551187-0b2363574978?auto=format&fit=crop&w=200&q=60) center/cover no-repeat;
+  border-radius:50%;
+  border:4px solid var(--mint);
+  cursor:pointer;
+  z-index:999;
+  animation:pop 2s ease-in-out infinite;
+}
+@keyframes pop{
+  0%,100%{
+    transform:scale(1);
+  }
+  50%{
+    transform:scale(1.1);
+  }
+}
+.bubble{
+  position:absolute;
+  bottom:100px;
+  right:0;
+  background:#fff;
+  color:var(--text);
+  padding:8px 14px;
+  border-radius:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+  font-size:.9rem;
+  white-space:nowrap;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .3s,transform .3s;
+}
+.bubble.show{
+  opacity:1;
+  transform:translateY(0);
+}
+/* 时间线 */
+.timeline{
+  position:relative;
+  max-width:800px;
+  margin:60px auto;
+  padding:0 20px;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:var(--mint);
+  transform:translateX(-50%);
+}
+.chapter{
+  position:relative;
+  margin:80px 0;
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .6s;
+}
+.chapter.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.dot{
+  position:absolute;
+  width:24px;
+  height:24px;
+  background:var(--orange);
+  border:4px solid var(--paper);
+  border-radius:50%;
+  top:0;
+  left:calc(50% - 12px);
+}
+.content{
+  width:45%;
+  padding:20px 25px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.chapter:nth-child(odd) .content{
+  margin-left:auto;
+}
+.chapter:nth-child(even) .content{
+  margin-right:auto;
+}
+.content h2{
+  margin-bottom:10px;
+  color:var(--orange);
+}
+/* 少年黑历史小游戏 */
+.game{
+  text-align:center;
+  margin:30px 0;
+}
+canvas{
+  border:2px solid var(--mint);
+  border-radius:8px;
+  background:#fff;
+}
+/* 留言区 */
+#comment{
+  max-width:600px;
+  margin:60px auto;
+  padding:0 20px;
+}
+#comment h3{
+  margin-bottom:15px;
+  color:var(--orange);
+}
+#comment input,#comment textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border:1px solid var(--mint);
+  border-radius:6px;
+}
+#comment button{
+  padding:8px 20px;
+  background:var(--mint);
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+#comment button:hover{
+  background:#2bc4be;
+}
+#list{
+  margin-top:20px;
+}
+#list li{
+  background:#fff;
+  padding:12px;
+  margin-bottom:10px;
+  border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+  list-style:none;
+}
+/* 响应式 */
+@media(max-width:700px){
+  .timeline::before{
+    left:20px;
+  }
+  .dot{
+    left:10px!important;
+  }
+  .content{
+    width:calc(100% - 60px);
+    margin-left:60px!important;
+    margin-right:0!important;
+  }
+  .grandpa{
+    width:70px;
+    height:70px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>李书航的沙雕人生</h1>
+  <p>——被“曾爷爷”捡回的正道之旅</p>
+</header>
+
+<!-- 曾爷爷弹幕 NPC -->
+<div class="grandpa" id="grandpa">
+  <div class="bubble" id="bubble"></div>
+</div>
+
+<section class="timeline">
+  <!-- 第一章 -->
+  <div class="chapter">
+    <div class="dot"></div>
+    <div class="content">
+      <h2>第一章：废柴年代</h2>
+      <p>高中毕业即失业，大学靠补考毕业。日常三件套：泡面、打飞机、通宵副本。人生格言：明天一定改。</p>
+      <div class="game">
+        <canvas id="canvas" width="320" height="180"></canvas><br>
+        <small>← 左右键移动，空格发射，打中一架得 10 分，撞到就翻车</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第二章 -->
+  <div class="chapter">
+    <div class="dot"></div>
+    <div class="content">
+      <h2>第二章：天降曾爷爷</h2>
+      <p>曾立藩出现，像外挂一样给他上 Buff：早起、读书、健身、存钱。李书航一边喊“曾爷爷”，一边怀疑人生。</p>
+      <p>爷爷语录：<em>“少壮不努力，老大徒打飞机。”</em></p>
+    </div>
+  </div>
+
+  <!-- 第三章 -->
+  <div class="chapter">
+    <div class="dot"></div>
+    <div class="content">
+      <h2>第三章：平稳而沙雕的日常</h2>
+      <p>工作不卷，工资不涨，但段子不断：地铁口卖唱被大妈打赏广场舞神曲；相亲对象竟是自己游戏里的徒弟……</p>
+    </div>
+  </div>
+</section>
+
+<!-- 留言区 -->
+<div id="comment">
+  <h3>留下你和“爷爷”的吐槽</h3>
+  <input id="name" placeholder="昵称">
+  <textarea id="msg" rows="3" placeholder="说点啥..."></textarea>
+  <button onclick="add()">发射</button>
+  <ul id="list"></ul>
+</div>
+
+<script>
+// 爷爷弹幕词库
+const quotes=[
+  "孙子，又熬夜？",
+  "每日三打飞机",
+  "还不请爷爷去洗脚！",
+  "孙子天天打飞机！",
+  "再洗脚嫖娼不带爷爷，举报了！"
+];
+const grandpa=document.getElementById('grandpa');
+const bubble=document.getElementById('bubble');
+let qIndex=0;
+
+function showBubble(){
+  bubble.textContent=quotes[qIndex%quotes.length];
+  bubble.classList.add('show');
+  qIndex++;
+  setTimeout(()=>bubble.classList.remove('show'),3000);
+}
+grandpa.onclick=showBubble;
+setInterval(showBubble,8000);
+
+// 滚动显隐
+const chapters=document.querySelectorAll('.chapter');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:.3});
+chapters.forEach(c=>io.observe(c));
+
+// 打飞机小游戏
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let px=canvas.width/2,py=canvas.height-30,pw=30,ph=20;
+let bullets=[],enemies=[],score=0,over=false;
+function drawPlayer(){
+  ctx.fillStyle=var(--mint);
+  ctx.fillRect(px,py,pw,ph);
+}
+function drawBullet(b){
+  ctx.fillStyle="#fff";
+  ctx.fillRect(b.x,b.y,4,8);
+}
+function drawEnemy(e){
+  ctx.fillStyle=var(--orange);
+  ctx.fillRect(e.x,e.y,20,16);
+}
+function step(){
+  if(over) return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // player
+  drawPlayer();
+  // bullets
+  bullets=bullets.filter(b=>b.y>0);
+  bullets.forEach(b=>b.y-=4);
+  bullets.forEach(drawBullet);
+  // enemies
+  if(Math.random()<.02) enemies.push({x:Math.random()*(canvas.width-20),y:0});
+  enemies=enemies.filter(e=>e.y<canvas.height);
+  enemies.forEach(e=>e.y+=2);
+  enemies.forEach(drawEnemy);
+  // collision
+  bullets.forEach((b,ib)=>{
+    enemies.forEach((e,ie)=>{
+      if(b.x>e.x&&b.x<e.x+20&&b.y>e.y&&b.y<e.y+16){
+        bullets.splice(ib,1);
+        enemies.splice(ie,1);
+        score+=10;
+      }
+    });
+  });
+  // game over
+  enemies.forEach(e=>{
+    if(e.x<px+pw&&e.x+20>px&&e.y<py+ph&&e.y+16>py){
+      over=true;
+      alert('撞机！得分：'+score);
+    }
+  });
+  requestAnimationFrame(step);
+}
+document.addEventListener('keydown',e=>{
+  if(over) return;
+  if(e.key==='ArrowLeft'&&px>0) px-=12;
+  if(e.key==='ArrowRight'&&px<canvas.width-pw) px+=12;
+  if(e.key===' '){
+    bullets.push({x:px+pw/2-2,y:py});
+    e.preventDefault();
+  }
+});
+step();
+
+// 留言区
+const lsKey='lishuhangComments';
+function load(){
+  const arr=JSON.parse(localStorage.getItem(lsKey)||'[]');
+  const list=document.getElementById('list');
+  list.innerHTML='';
+  arr.forEach(i=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<strong>${i.name}</strong>：${i.msg}`;
+    list.appendChild(li);
+  });
+}
+function add(){
+  const name=document.getElementById('name').value.trim();
+  const msg=document.getElementById('msg').value.trim();
+  if(!name||!msg) return;
+  const arr=JSON.parse(localStorage.getItem(lsKey)||'[]');
+  arr.unshift({name,msg});
+  localStorage.setItem(lsKey,JSON.stringify(arr));
+  document.getElementById('name').value='';
+  document.getElementById('msg').value='';
+  load();
+}
+load();
+</script>
+</body>
+</html>
